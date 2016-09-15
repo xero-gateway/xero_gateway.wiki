@@ -1,49 +1,58 @@
 
 ## Contacts Methods
 
-### GET /api.xro/2.0/contact (get\_contact\_by\_id)
+### get\_contact\_by\_id
+
+_GET /api.xro/2.0/contact_
 
 Gets a contact record for a specific Xero organisation
 
-        result = gateway.get_contact_by_id(contact_id)
-        contact = result.contact if result.success?
+```ruby
+  result = gateway.get_contact_by_id(contact_id)
+  contact = result.contact if result.success?
+```
 
-### GET /api.xro/2.0/contact (get\_contact\_by\_number)
+### get\_contact\_by\_number
+
+_GET /api.xro/2.0/contact_
 
 Gets a contact record for a specific Xero organisation
 
-        gateway.get_contact_by_number(contact_number)
+```ruby
+  gateway.get_contact_by_number(contact_number)
+```
 
-### GET /api.xro/2.0/contacts (get\_contacts)
+### get\_contacts
+
+_GET /api.xro/2.0/contacts_
 
 Gets all contact records for a particular Xero customer.
 
-        gateway.get_contacts(:type => :all, :sort => :name, :direction => :desc)
-        gateway.get_contacts(:type => :all, :modified_since => 1.month.ago) # modified since 1 month ago
+```ruby
+  gateway.get_contacts(:type => :all, :sort => :name, :direction => :desc)
+  gateway.get_contacts(:type => :all, :modified_since => 1.month.ago) # modified since 1 month ago
+```
 
-### PUT /api.xro/2.0/contact
+### contact.save
+
+_PUT /api.xro/2.0/contact_ or _POST /api.xro/2.0/contact_
 
 Saves a contact record for a particular Xero customer.
 
-        contact = gateway.build_contact
-        contact.name = "The contacts name"
-        contact.email = "whoever@something.com"
-        contact.phone.number = "555 123 4567"
-        contact.address.line_1 = "LINE 1 OF THE ADDRESS"
-        contact.address.line_2 = "LINE 2 OF THE ADDRESS"
-        contact.address.city = "WELLINGTON"
-        contact.address.region = "WELLINGTON"
-        contact.address.country = "NEW ZEALAND"
-        contact.address.post_code = "6021"
+```ruby
+contact = gateway.build_contact
+contact.name = "The contact's name"
+contact.email = "whoever@something.com"
+contact.phone.number = "555 123 4567"
+contact.address.line_1 = "LINE 1 OF THE ADDRESS"
+contact.address.line_2 = "LINE 2 OF THE ADDRESS"
+contact.address.city = "WELLINGTON"
+contact.address.region = "WELLINGTON"
+contact.address.country = "NEW ZEALAND"
+contact.address.post_code = "6021"
 
-        contact.save
-
-### POST /api.xro/2.0/contact
-
-Updates an existing contact record.
-
-        contact_retrieved_from_xero.email = "something_new@something.com"
-        contact_retrieved_from_xero.save
+contact.save       
+```
 
 ### POST /api.xro/2.0/contacts
 
@@ -54,6 +63,8 @@ contacts.
 
         contacts = [XeroGateway::Contact.new(:name => 'Joe Bloggs'), XeroGateway::Contact.new(:name => 'Jane Doe')]
         result = gateway.update_contacts(contacts)
+
+## Invoice Methods
 
 ### GET /api.xro/2.0/invoice (get\_invoice)
 
@@ -116,6 +127,8 @@ contacts.
         invoices = [XeroGateway::Invoice.new(...), XeroGateway::Invoice.new(...)]
         result = gateway.create_invoices(invoices)
 
+## Credit Note Methods
+
 ### GET /api.xro/2.0/credit\_note (get\_credit\_note\_by\_id)
 
 Gets an credit\_note record for a specific Xero organisation
@@ -171,6 +184,8 @@ contacts.
         credit_notes = [XeroGateway::CreditNote.new(...), XeroGateway::CreditNote.new(...)]
         result = gateway.create_credit_notes(credit_notes)
 
+## Accounts Methods
+
 ### GET /api.xro/2.0/accounts
 
 Gets all accounts for a specific organization in Xero.
@@ -196,6 +211,8 @@ types see <code>XeroGateway::Account::TAX\_TYPE</code>
 
        all_output_tax_accounts = accounts_list.find_all_by_tax_type('OUTPUT')
 
+## Tracking Categories Methods
+
 ### GET /api.xro/2.0/tracking
 
 Gets all tracking categories and their options for a specific
@@ -203,17 +220,23 @@ organization in Xero.
 
         gateway.get_tracking_categories
 
+## Organisation Methods
+
 ### GET /api.xero/2.0/Organisation
 
 Retrieves organisation details for the authorised application.
 
         gateway.get_organisation.organisation
 
+## Currencies Methods
+
 ### GET /api.xero/2.0/Currencies
 
 Retrieves currencies in use for the authorised application.
 
         gateway.get_currencies.currencies
+
+## Tax Rates Methods
 
 ### GET /api.xero/2.0/TaxRates
 
